@@ -245,16 +245,19 @@ h1,h2,h3,h4{
 .section-head h2{font-size:clamp(2rem,5vw,3.1rem);margin-bottom:22px}
 .section-sub{color:var(--ink-2);margin:0;font-size:.95rem;line-height:1.75}
 
+/* Up to three cards per row; a shorter last row stays centered (5 packages = 3 + 2). */
 .packages{
+  --pkg-gap:clamp(18px,2.4vw,30px);
   max-width:1180px;margin:0 auto;
-  display:grid;gap:clamp(18px,2.4vw,30px);
-  grid-template-columns:repeat(auto-fit,minmax(258px,1fr));
+  display:flex;flex-wrap:wrap;justify-content:center;gap:var(--pkg-gap);
 }
 .pkg{
+  flex:0 1 calc((100% - 2 * var(--pkg-gap)) / 3);min-width:min(258px,100%);
   background:var(--ivory);border:1px solid var(--rule);
   padding:clamp(26px,3vw,38px);display:flex;flex-direction:column;
   transition:transform .6s var(--ease),box-shadow .6s var(--ease);
 }
+@media (max-width:600px){.pkg{flex-basis:100%}}
 @media (hover:hover){.pkg:hover{transform:translateY(-4px);box-shadow:var(--shadow)}}
 .pkg-top{
   display:flex;align-items:baseline;justify-content:space-between;gap:12px;
