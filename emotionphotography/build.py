@@ -86,7 +86,46 @@ def read_list():
     return rows
 
 
+SITE_URL = "https://creationsleyva.com/emotionphotography/"
+
+
+def write_sitemap(payload):
+    """sitemap.xml for the page plus every gallery photograph (largest JPEG),
+    so Google Images can find the pictures the gallery script draws."""
+    from datetime import date
+    from xml.sax.saxutils import escape
+
+    def image(base, widths):
+        return ("    <image:image><image:loc>"
+                + escape(f"{SITE_URL}photos/{base}-{widths[-1]}.jpg")
+                + "</image:loc></image:image>\n")
+
+    imgs = ""
+    if payload.get("hero"):
+        imgs += image("hero", payload["hero"]["widths"])
+    for p in payload["photos"]:
+        imgs += image(p["base"], p["widths"])
+
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+           '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+           "  <url>\n"
+           f"    <loc>{SITE_URL}</loc>\n"
+           f"    <lastmod>{date.today().isoformat()}</lastmod>\n"
+           + imgs +
+           "  </url>\n"
+           "</urlset>\n")
+    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(xml)
+    print(f"  ok sitemap.xml ({imgs.count('<image:image>')} images)")
+
+
 def main():
+    if "--sitemap-only" in sys.argv:          # refresh sitemap.xml from photos.json
+        with open(os.path.join(ROOT, "photos.json"), encoding="utf-8") as f:
+            write_sitemap(json.load(f))
+        return
+
     os.makedirs(PHOTOS_OUT, exist_ok=True)
     rows = read_list()
 
@@ -173,6 +212,8 @@ def main():
         f.write("window.__PHOTOS__ = ")
         json.dump(payload, f, separators=(",", ":"), ensure_ascii=False)
         f.write(";\n")
+
+    write_sitemap(payload)
 
     total = sum(os.path.getsize(os.path.join(PHOTOS_OUT, f))
                 for f in os.listdir(PHOTOS_OUT) if not f.startswith("."))

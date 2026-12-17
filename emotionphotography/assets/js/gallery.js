@@ -46,8 +46,9 @@
     img.fetchPriority = 'high';
     img.width = h.w; img.height = h.h;
     img.sizes = '100vw';
-    img.srcset = srcset(h, 'jpg');
-    img.src = 'photos/' + h.base + '-' + h.widths[h.widths.length - 1] + '.jpg';
+    // WebP, matching the preload in index.html, so the browser reuses that download.
+    img.srcset = srcset(h, 'webp');
+    img.src = 'photos/' + h.base + '-' + h.widths[0] + '.webp';
 
     function show() { img.classList.add('is-in'); }
     if (img.complete) show(); else img.addEventListener('load', show);

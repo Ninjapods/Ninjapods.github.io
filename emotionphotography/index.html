@@ -3,31 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>e’MoTIoN Photography | Sacramento Photographer</title>
-<meta name="description" content="Emotional, timeless photography capturing weddings, families, portraits, and unforgettable moments in Sacramento, California.">
+<title>Quinceañera &amp; Wedding Photographer Sacramento | e’MoTIoN Photography</title>
+<meta name="description" content="Quinceañera, wedding, family and portrait photographer in Sacramento, CA. Every package includes all high-resolution photos, an online gallery and a USB drive. Packages from $300.">
 <meta name="theme-color" content="#faf8f5">
 <link rel="canonical" href="https://creationsleyva.com/emotionphotography/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="e’MoTIoN Photography">
-<meta property="og:title" content="e’MoTIoN Photography | Sacramento Photographer">
-<meta property="og:description" content="Emotional, timeless photography capturing weddings, families, portraits, and unforgettable moments in Sacramento, California.">
+<meta property="og:title" content="Quinceañera &amp; Wedding Photographer Sacramento | e’MoTIoN Photography">
+<meta property="og:description" content="Quinceañera, wedding, family and portrait photographer in Sacramento, CA. All high-resolution photos, an online gallery and a USB drive. Packages from $300.">
 <meta property="og:url" content="https://creationsleyva.com/emotionphotography/">
 <meta property="og:image" content="https://creationsleyva.com/emotionphotography/assets/img/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="e’MoTIoN Photography | Sacramento Photographer">
-<meta name="twitter:description" content="Emotional, timeless photography capturing weddings, families, portraits, and unforgettable moments in Sacramento, California.">
+<meta name="twitter:title" content="Quinceañera &amp; Wedding Photographer Sacramento | e’MoTIoN Photography">
+<meta name="twitter:description" content="Quinceañera, wedding, family and portrait photographer in Sacramento, CA. All high-resolution photos, an online gallery and a USB drive. Packages from $300.">
 <meta name="twitter:image" content="https://creationsleyva.com/emotionphotography/assets/img/og-cover.jpg">
 
 <link rel="icon" href="assets/img/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
+<!-- Cover photograph: start downloading at once (it is the largest thing on screen).
+     Widths must match HERO_WIDTHS in build.py and the srcset gallery.js builds. -->
+<link rel="preload" as="image" type="image/webp" fetchpriority="high"
+      imagesrcset="photos/hero-1280.webp 1280w, photos/hero-1920.webp 1920w, photos/hero-2560.webp 2560w"
+      imagesizes="100vw">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap">
+<!-- Web fonts load without holding up the page; text shows in a fallback font first. -->
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap"></noscript>
 <link rel="stylesheet" href="assets/css/style.css">
 
 <script type="application/ld+json">
@@ -41,9 +49,22 @@
  "image": "https://creationsleyva.com/emotionphotography/assets/img/og-cover.jpg",
  "email": "hello@creationsleyva.com",
  "telephone": "+1-209-585-9700",
- "parentOrganization": { "@type": "Organization", "name": "Creations Leyva" },
+ "priceRange": "$300 - $2,200",
+ "sameAs": ["https://www.facebook.com/emotionphotog/"],
+ "parentOrganization": { "@type": "Organization", "name": "Creations Leyva", "url": "https://creationsleyva.com/" },
  "areaServed": { "@type": "City", "name": "Sacramento", "addressRegion": "CA" },
- "address": { "@type": "PostalAddress", "addressLocality": "Sacramento", "addressRegion": "CA", "addressCountry": "US" }
+ "address": { "@type": "PostalAddress", "addressLocality": "Sacramento", "addressRegion": "CA", "addressCountry": "US" },
+ "hasOfferCatalog": {
+  "@type": "OfferCatalog",
+  "name": "Photography Packages",
+  "itemListElement": [
+   { "@type": "Offer", "name": "Komplete package (8 hours, multiple locations)", "price": "2200", "priceCurrency": "USD" },
+   { "@type": "Offer", "name": "Express package (6 hours, multiple locations)", "price": "1800", "priceCurrency": "USD" },
+   { "@type": "Offer", "name": "Photos package (4 hours, one location)", "price": "1400", "priceCurrency": "USD" },
+   { "@type": "Offer", "name": "Super Budget package (1.5 hours, one location)", "price": "600", "priceCurrency": "USD" },
+   { "@type": "Offer", "name": "Photo Session (45 minutes)", "price": "300", "priceCurrency": "USD" }
+  ]
+ }
 }
 </script>
 </head>
